@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planner - Планировщик задач</title>
+  <link rel="stylesheet" href="planner.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="app-logo">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2v20M8 12h16M12 4h.01M12 20h.01M4.93 4.93l2.83 2.83m8.95 8.95l2.83 2.83M12 12l4.24-4.24M15.56 15.56l2.83 2.83M12 2v4l3.33 3.33M5 12h4l2-2M1 12l2-2h4l2 2M8 12l2-2l-2-2M16 12l2 2l-2 2M8 8l2 2M16 16l2-2M8 16l2-2M16 8l2 2M8 8l-2-2M16 16l-2 2M16 8l-2-2"></path>
+          </svg>
+          <span>Planner</span>
+        </div>
+        <h1>Мой планировщик</h1>
+      </div>
+      <div class="header-right">
+        <button class="theme-toggle" aria-label="Переключить тему" id="themeToggle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="sunIcon" style="display:none;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="moonIcon">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Stats Summary -->
+      <section class="stats-section">
+        <div class="stats-grid">
+          <div class="stat-card total">
+            <div class="stat-number" id="totalTasks">0</div>
+            <div class="stat-label">Всего задач</div>
+          </div>
+          <div class="stat-card active">
+            <div class="stat-number" id="activeTasks">0</div>
+            <div class="stat-label">Активные</div>
+          </div>
+          <div class="stat-card completed">
+            <div class="stat-number" id="completedTasks">0</div>
+            <div class="stat-label">Выполненные</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Task Form -->
+      <section class="task-form-section">
+        <div class="form-wrapper">
+          <h2>Новая задача</h2>
+          <form class="task-form" id="taskForm">
+            <div class="form-group">
+              <label for="taskTitle">Название задачи</label>
+              <input type="text" id="taskTitle" required placeholder="Введите название...">
+            </div>
+            <div class="form-group">
+              <label for="taskDueDate">Дедлайн</label>
+              <input type="date" id="taskDueDate">
+            </div>
+            <div class="form-group">
+              <label for="taskPriority">Приоритет</label>
+              <select id="taskPriority">
+                <option value="low">Низкий</option>
+                <option value="medium" selected>Средний</option>
+                <option value="high">Высокий</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-add">Добавить задачу</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Task Controls -->
+      <section class="task-controls-section">
+        <div class="controls-wrapper">
+          <h2>Мои задачи</h2>
+          <div class="task-controls">
+            <div class="search-group">
+              <input type="text" id="taskSearch" placeholder="Поиск задач..." class="search-input">
+            </div>
+            <div class="filter-group">
+              <select id="taskFilter" class="filter-select">
+                <option value="all">Все задачи</option>
+                <option value="active">Активные</option>
+                <option value="completed">Выполненные</option>
+              </select>
+            </div>
+            <div class="sort-group">
+              <select id="taskSort" class="sort-select">
+                <option value="newest">Новые сначала</option>
+                <option value="oldest">Старые сначала</option>
+                <option value="dueDate">По дедлайну</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tasks List -->
+      <section class="tasks-section">
+        <div class="tasks-list" id="tasksList">
+          <!-- Tasks will be rendered here -->
+          <div class="empty-state" id="emptyState">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 8.25c0-2.485-2.065-4.5-4.5-4.5S6.75 5.765 6.75 8.25S8.765 11 11 11c1.98 0 3.75-1.09 5.12-2.66L21 3.5l-1.63 1.63zM3 18.75c0 2.485 2.065 4.5 4.5 4.5s4.5-2.015 4.5-4.5S6.485 12 3 12S1.5 9.505 1.5 7 3 4.515 3 7zM8.25 21c0-2.485 2.065-4.5 4.5-4.5s4.5-2.015 4.5-4.5S13.515 15 11 15 6.5 17.015 6.5 19.5 8.565 21 8.25 21z"></path>
+            </svg>
+            <h3>Нет задач</h3>
+            <p>Нажмите кнопку «Добавить задачу» выше, чтобы начать</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy; 2024 Planner. Минималистичный планировщик задач.</p>
+    </footer>
+  </div>
+
+  <script src="planner.js"></script>
+</body>
+</html>
